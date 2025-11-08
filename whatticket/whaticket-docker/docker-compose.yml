@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mariadb:latest
+    container_name: whaticketdb
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: strongpassword
+      MYSQL_DATABASE: whaticket
+      MYSQL_USER: whaticket
+      MYSQL_PASSWORD: strongpassword
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: always
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: whaticket-phpmyadmin
+    depends_on:
+      - mysql
+    ports:
+      - "9000:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: strongpassword
+    restart: always
+
+volumes:
+  db_data:
